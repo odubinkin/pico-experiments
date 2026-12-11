@@ -7,10 +7,9 @@ from machine import Pin
 # MicroPython предоставляет для него переносимое символьное имя "LED".
 _led = Pin("LED", Pin.OUT)
 
-# Храним состояние отдельно, чтобы REST API мог вернуть новое значение сразу
-# после переключения. При старте программы светодиод всегда выключен.
-_is_on = False
-_led.off()
+# Keep the reported state in sync with the LED, which starts on.
+_is_on = True
+_led.on()
 
 
 def set_state(is_on):
